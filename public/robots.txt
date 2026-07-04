@@ -1,0 +1,9 @@
+# *
+User-agent: *
+Allow: /
+
+# Host
+Host: https://www.eljardsltdservices.com.ng
+
+# Sitemaps
+Sitemap: https://www.eljardsltdservices.com.ng/sitemap.xml
