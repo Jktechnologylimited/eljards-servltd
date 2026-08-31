@@ -4,6 +4,6 @@ import BlogList from "./BlogList";
 export const dynamic = "force-dynamic";
 
 export default function BlogPage() {
-  const posts = getPublishedPosts(6);
+  const posts = getPublishedPosts(50);
   return <BlogList posts={posts} />;
 }

@@ -1,24 +1,35 @@
-/* Apply Times New Roman globally */
-body, h1, h2, h3, h4, h5, h6, p, a, button, div {
-  font-family: 'Times New Roman', Times, Georgia, serif;
-}
-
-h1, h2, h3, h4, h5, h6 {
-  font-weight: bold;
-}
-
-
 @import "tailwindcss";
 
 @plugin "tailwindcss-animate";
 
 @custom-variant dark (&:is(.dark *));
 
+/*
+  Eljards design tokens — Build 01.
+  Source: Batch 13 (UI Components & Design System) + Batch 14 (Brand &
+  Visual Identity) + Batch 16 (Design System & Documentation).
+
+  NOTE: Batch 13 and Batch 14 disagree on the exact brand hex values, and
+  Batch 13 specifies Inter while Batch 14/16 specify Plus Jakarta Sans.
+  Plus Jakarta Sans + Batch 13's named token values were used below since
+  Batch 13 is the most implementation-ready source (explicit Primary /
+  Primary Dark / Primary Light / Accent / neutral scale) and two of the
+  three design docs agree on the typeface. Flag if this should change.
+*/
+
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
+  --font-sans: var(--font-plus-jakarta-sans);
   --font-mono: var(--font-geist-mono);
+
+  /* Brand tokens, usable directly as bg-brand-primary, text-brand-dark, etc. */
+  --color-brand-primary: var(--brand-primary);
+  --color-brand-primary-dark: var(--brand-primary-dark);
+  --color-brand-primary-light: var(--brand-primary-light);
+  --color-brand-accent: var(--brand-accent);
+  --color-brand-dark: var(--brand-dark);
+
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
@@ -36,6 +47,8 @@ h1, h2, h3, h4, h5, h6 {
   --color-input: var(--input);
   --color-border: var(--border);
   --color-destructive: var(--destructive);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
   --color-accent-foreground: var(--accent-foreground);
   --color-accent: var(--accent);
   --color-muted-foreground: var(--muted-foreground);
@@ -55,72 +68,80 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 :root {
-  --radius: 0.625rem;
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.145 0 0);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.145 0 0);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.145 0 0);
-  --primary: oklch(0.205 0 0);
-  --primary-foreground: oklch(0.985 0 0);
-  --secondary: oklch(0.97 0 0);
-  --secondary-foreground: oklch(0.205 0 0);
-  --muted: oklch(0.97 0 0);
-  --muted-foreground: oklch(0.556 0 0);
-  --accent: oklch(0.97 0 0);
-  --accent-foreground: oklch(0.205 0 0);
-  --destructive: oklch(0.577 0.245 27.325);
-  --border: oklch(0.922 0 0);
-  --input: oklch(0.922 0 0);
-  --ring: oklch(0.708 0 0);
-  --chart-1: oklch(0.646 0.222 41.116);
-  --chart-2: oklch(0.6 0.118 184.704);
-  --chart-3: oklch(0.398 0.07 227.392);
-  --chart-4: oklch(0.828 0.189 84.429);
-  --chart-5: oklch(0.769 0.188 70.08);
-  --sidebar: oklch(0.985 0 0);
-  --sidebar-foreground: oklch(0.145 0 0);
-  --sidebar-primary: oklch(0.205 0 0);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.97 0 0);
-  --sidebar-accent-foreground: oklch(0.205 0 0);
-  --sidebar-border: oklch(0.922 0 0);
-  --sidebar-ring: oklch(0.708 0 0);
+  --radius: 0.5rem; /* 8px, matches Batch 13's default card/button radius */
+
+  /* Brand palette (Batch 13 — Color System) */
+  --brand-primary: #0e7a3b;
+  --brand-primary-dark: #0a5e2e;
+  --brand-primary-light: #d8f3e2;
+  --brand-accent: #22c55e;
+  --brand-dark: #0f172a;
+
+  --background: #ffffff;
+  --foreground: #111827; /* Gray 900 */
+  --card: #ffffff;
+  --card-foreground: #111827;
+  --popover: #ffffff;
+  --popover-foreground: #111827;
+
+  --primary: var(--brand-primary);
+  --primary-foreground: #ffffff;
+  --secondary: #f3f4f6; /* Gray 100 */
+  --secondary-foreground: var(--brand-dark);
+  --muted: #f3f4f6;
+  --muted-foreground: #6b7280; /* Gray 500 */
+  --accent: var(--brand-primary-light);
+  --accent-foreground: var(--brand-primary-dark);
+  --destructive: #dc2626;
+  --success: var(--brand-accent);
+  --warning: #d97706;
+  --border: #d1d5db; /* Gray 300 */
+  --input: #d1d5db;
+  --ring: var(--brand-primary);
+
+  --chart-1: var(--brand-primary);
+  --chart-2: var(--brand-accent);
+  --chart-3: #0ea5e9;
+  --chart-4: #d97706;
+  --chart-5: #6b7280;
+
+  --sidebar: var(--brand-dark);
+  --sidebar-foreground: #ffffff;
+  --sidebar-primary: var(--brand-primary);
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #1e293b;
+  --sidebar-accent-foreground: #ffffff;
+  --sidebar-border: #1e293b;
+  --sidebar-ring: var(--brand-primary);
 }
 
 .dark {
-  --background: oklch(0.145 0 0);
-  --foreground: oklch(0.985 0 0);
-  --card: oklch(0.205 0 0);
-  --card-foreground: oklch(0.985 0 0);
-  --popover: oklch(0.205 0 0);
-  --popover-foreground: oklch(0.985 0 0);
-  --primary: oklch(0.922 0 0);
-  --primary-foreground: oklch(0.205 0 0);
-  --secondary: oklch(0.269 0 0);
-  --secondary-foreground: oklch(0.985 0 0);
-  --muted: oklch(0.269 0 0);
-  --muted-foreground: oklch(0.708 0 0);
-  --accent: oklch(0.269 0 0);
-  --accent-foreground: oklch(0.985 0 0);
-  --destructive: oklch(0.704 0.191 22.216);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.556 0 0);
-  --chart-1: oklch(0.488 0.243 264.376);
-  --chart-2: oklch(0.696 0.17 162.48);
-  --chart-3: oklch(0.769 0.188 70.08);
-  --chart-4: oklch(0.627 0.265 303.9);
-  --chart-5: oklch(0.645 0.246 16.439);
-  --sidebar: oklch(0.205 0 0);
-  --sidebar-foreground: oklch(0.985 0 0);
-  --sidebar-primary: oklch(0.488 0.243 264.376);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.269 0 0);
-  --sidebar-accent-foreground: oklch(0.985 0 0);
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.556 0 0);
+  --background: var(--brand-dark);
+  --foreground: #f3f4f6;
+  --card: #1e293b;
+  --card-foreground: #f3f4f6;
+  --popover: #1e293b;
+  --popover-foreground: #f3f4f6;
+  --primary: var(--brand-accent);
+  --primary-foreground: var(--brand-dark);
+  --secondary: #1e293b;
+  --secondary-foreground: #f3f4f6;
+  --muted: #1e293b;
+  --muted-foreground: #9ca3af;
+  --accent: #1e293b;
+  --accent-foreground: var(--brand-accent);
+  --destructive: #f87171;
+  --border: rgba(255, 255, 255, 0.1);
+  --input: rgba(255, 255, 255, 0.15);
+  --ring: var(--brand-accent);
+  --sidebar: #0b1220;
+  --sidebar-foreground: #f3f4f6;
+  --sidebar-primary: var(--brand-accent);
+  --sidebar-primary-foreground: var(--brand-dark);
+  --sidebar-accent: #1e293b;
+  --sidebar-accent-foreground: #f3f4f6;
+  --sidebar-border: #1e293b;
+  --sidebar-ring: var(--brand-accent);
 }
 
 @layer base {
@@ -128,6 +149,6 @@ h1, h2, h3, h4, h5, h6 {
     @apply border-border outline-ring/50;
   }
   body {
-    @apply bg-background text-foreground;
+    @apply bg-background text-foreground font-sans;
   }
 }

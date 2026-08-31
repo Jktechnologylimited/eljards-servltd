@@ -1,101 +1,62 @@
-// components/BusinessConsultingHero.tsx
 "use client";
 
-import { useState, useEffect } from "react";
-import { motion, AnimatePresence } from "framer-motion";
 import Link from "next/link";
+import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
+import { Users, Lightbulb, BarChart3, Headphones } from "lucide-react";
 
-const slides = [
-  {
-    key: "slide1",
-    image: "/areas/businessdeals.jpeg",
-    title: "Strategic Business Consulting",
-    description:
-      "Practical advice and hands-on support to help your business plan, grow, and stay compliant.",
-    buttonText: "Book a Consultation",
-    buttonLink: "/contact",
-  },
-  {
-    key: "slide2",
-    image: "/areas/deals.jpeg",
-    title: "Partners in Your Growth",
-    description:
-      "From strategy to execution, we work alongside you every step of the way.",
-    buttonText: "Get Started",
-    buttonLink: "/contact",
-  },
+const features = [
+  { key: "experts", icon: Users, title: "Expert Consultants", subtitle: "Industry professionals with proven expertise" },
+  { key: "tailored", icon: Lightbulb, title: "Tailored Solutions", subtitle: "Custom strategies aligned with your goals" },
+  { key: "impact", icon: BarChart3, title: "Measurable Impact", subtitle: "Data-driven approach for real business results" },
+  { key: "support", icon: Headphones, title: "End-to-End Support", subtitle: "From strategy to execution and beyond" },
 ];
 
-const AUTO_ROTATE_SECONDS = 15;
-
 export default function BusinessConsultingHero() {
-  const [currentIndex, setCurrentIndex] = useState(0);
-
-  useEffect(() => {
-    if (slides.length <= 1) return;
-    const interval = setInterval(() => {
-      setCurrentIndex((prev) => (prev + 1) % slides.length);
-    }, AUTO_ROTATE_SECONDS * 1000);
-    return () => clearInterval(interval);
-  }, []);
-
-  const slide = slides[currentIndex];
-
   return (
-    <div className="w-full h-screen relative overflow-hidden">
-      <AnimatePresence mode="wait">
-        <motion.div
-          key={slide.key}
-          className="absolute inset-0"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          exit={{ opacity: 0 }}
-          transition={{ duration: 0.8 }}
-        >
-          <div
-            className="absolute inset-0 bg-cover bg-center"
-            style={{ backgroundImage: `url(${slide.image})` }}
-          />
+    <section className="max-w-6xl mx-auto px-4 pt-12 pb-8">
+      <div className="grid md:grid-cols-2 gap-10 items-center mb-12">
+        <motion.div initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }}>
+          <h1 className="text-3xl sm:text-4xl font-bold text-brand-dark mb-4">
+            Business Consulting <span className="text-brand-primary">That Drives Growth</span>
+          </h1>
+          <p className="text-gray-600 mb-6 max-w-md">
+            Strategic insights. Practical solutions. Measurable results. We help
+            businesses grow, optimize operations, and achieve long-term success.
+          </p>
+          <div className="flex flex-col sm:flex-row gap-3">
+            <Link href="/consultation">
+              <Button className="bg-brand-primary hover:bg-brand-primary-dark text-white rounded-lg px-6 py-3 text-sm font-semibold w-full sm:w-auto">
+                Request a Consultation
+              </Button>
+            </Link>
+            <a href="#our-services">
+              <Button variant="outline" className="border-gray-300 text-brand-dark rounded-lg px-6 py-3 text-sm font-semibold w-full sm:w-auto">
+                View Our Services
+              </Button>
+            </a>
+          </div>
         </motion.div>
-      </AnimatePresence>
+        <motion.img
+          initial={{ opacity: 0, scale: 0.95 }}
+          animate={{ opacity: 1, scale: 1 }}
+          src="/areas/businessdeals.jpeg"
+          alt="Business consulting session"
+          className="rounded-xl w-full h-72 object-cover"
+        />
+      </div>
 
-      <motion.div
-        key={`content-${slide.key}`}
-        className="absolute inset-0 bg-black/50 flex items-center px-6 sm:px-10 text-white"
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        exit={{ opacity: 0, y: -20 }}
-        transition={{ duration: 0.8 }}
-      >
-        <div className="max-w-lg">
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold mb-4 leading-tight">
-            {slide.title}
-          </h2>
-          <p className="text-base sm:text-lg mb-6 max-w-md">{slide.description}</p>
-          <Link href={slide.buttonLink} passHref>
-            <Button className="bg-blue-700 text-gray-300 hover:bg-blue-600 px-6 py-3 text-sm font-medium">
-              {slide.buttonText}
-            </Button>
-          </Link>
-        </div>
-      </motion.div>
-
-      {/* Dots Indicator */}
-      {slides.length > 1 && (
-        <div className="absolute bottom-6 left-1/2 transform -translate-x-1/2 flex gap-2">
-          {slides.map((_, i) => (
-            <button
-              key={i}
-              onClick={() => setCurrentIndex(i)}
-              className={`w-2 h-2 rounded-full transition-all ${
-                i === currentIndex ? "bg-white w-8" : "bg-white/50"
-              }`}
-              aria-label={`Go to slide ${i + 1}`}
-            />
-          ))}
-        </div>
-      )}
-    </div>
+      <div className="grid grid-cols-2 sm:grid-cols-4 gap-6">
+        {features.map((f) => (
+          <div key={f.key} className="flex items-start gap-3">
+            <f.icon className="w-5 h-5 text-brand-primary flex-shrink-0 mt-0.5" />
+            <div>
+              <p className="text-sm font-semibold text-brand-dark leading-tight">{f.title}</p>
+              <p className="text-xs text-gray-500">{f.subtitle}</p>
+            </div>
+          </div>
+        ))}
+      </div>
+    </section>
   );
 }

@@ -1,74 +1,28 @@
+import type { Metadata } from "next";
 import AboutUs from "@/components/AboutUs";
-import Hero from "@/components/Hero";
-
-import React from "react";
-
-import ClientLogos from "@/components/ClientsLogo";
-import OurServices from "@/components/ServicesComponent";
-
-import { Metadata } from "next";
-import WhatTheySay from "@/components/WhatTheySay";
+import GetStartedCTA from "@/components/home/GetStartedCTA";
 
 export const metadata: Metadata = {
-  alternates: {
-    canonical: "https://eljardsltdservices.com/contact",
-    languages: {
-      "en-US": "/en-US",
-      "en-GB": "/en-GB",
-    },
-  },
+  title: "About Us | Eljards Services Limited",
+  description:
+    "Eljards Services Limited is a solar and business consulting company committed to powering lives and driving business growth.",
+  alternates: { canonical: "https://eljardsltdservices.com/about" },
   openGraph: {
-    title: "About Eljards Ltd | Powering Your Home, Business & Drive",
+    title: "About Eljards Services Limited",
     description:
-      "From solar installations to car upgrades and business growth, Eljards Ltd is your trusted partner in transformation.",
-    url: "https://eljardsltdservices.com/contact",
-    siteName: "Eljards Ltd Services",
-    images: [
-      {
-        url: "/logos/eljardslogo.png",
-        width: 800,
-        height: 600,
-        alt: "Eljards Ltd Services",
-      },
-    ],
+      "Eljards Services Limited is a solar and business consulting company committed to powering lives and driving business growth.",
+    url: "https://eljardsltdservices.com/about",
+    siteName: "Eljards Services Limited",
     locale: "en_NG",
     type: "website",
   },
-  title: "About Eljards Ltd Services",
-  description: "About Eljards Ltd Services in Nigeria",
-  generator: "",
-  applicationName: "Eljards Ltd Services",
-  referrer: "origin-when-cross-origin",
-  keywords: [
-    "About car dealership services",
-    "About affordable renewable energy solution",
-    "About solar panels and batteries",
-    "About business consulting ",
-    "About car sales and inspection with cars 45 x jiji",
-    "Contact a car dealer near me",
-  ],
-  authors: [{ name: "ECA" }],
-  creator: "ECA",
-  publisher: "ECA",
-  formatDetection: {
-    email: false,
-    address: false,
-    telephone: false,
-  },
 };
 
-const page = () => {
+export default function AboutPage() {
   return (
     <>
-      <div className="pt-10">
-        <AboutUs />
-      </div>
-      <WhatTheySay />
-      {/* <ClientLogos /> */}
-      <Hero />
-      <OurServices />
+      <AboutUs />
+      <GetStartedCTA />
     </>
   );
-};
-
-export default page;
+}

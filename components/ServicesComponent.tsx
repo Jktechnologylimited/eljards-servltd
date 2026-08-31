@@ -1,82 +1,110 @@
-// components/Services.tsx
 "use client";
 
-import { motion } from "framer-motion";
 import Link from "next/link";
-import Image from "next/image";
+import { motion } from "framer-motion";
+import { Sun, Wrench, ClipboardCheck, Settings, Headphones, MoreHorizontal } from "lucide-react";
+import { Button } from "@/components/ui/button";
 
-const servicesData = {
-  title: "Our Services",
-  items: [
-    {
-      key: "automobile",
-      image: "/automobile/pexels-pashal-337909.jpg",
-      title: "Automobile Sales & Services",
-      description:
-        "Quality vehicle sourcing, sales, and after-sales support you can trust — built around your needs and budget.",
-      buttonText: "Explore Automobile",
-      buttonLink: "/services",
-    },
-    {
-      key: "solar",
-      image: "/areas/solarpanel.webp",
-      title: "Renewable Energy Solutions",
-      description:
-        "Reliable solar installation and consulting to power Nigerian homes and businesses sustainably.",
-      buttonText: "Explore Solar",
-      buttonLink: "/services/renewable-energy",
-    },
-  ],
-};
+const services = [
+  {
+    key: "installation",
+    icon: Sun,
+    title: "Solar Installation",
+    description: "Professional installation of solar systems for homes and businesses.",
+    href: "/services/renewable-energy",
+  },
+  {
+    key: "maintenance",
+    icon: Wrench,
+    title: "Solar Maintenance",
+    description: "Keep your solar system running at peak performance.",
+    href: "/services/renewable-energy",
+  },
+  {
+    key: "assessment",
+    icon: ClipboardCheck,
+    title: "Solar Assessment",
+    description: "We assess your energy needs and recommend the best solution.",
+    href: "/solar-assessment",
+  },
+  {
+    key: "design",
+    icon: Settings,
+    title: "System Design",
+    description: "Custom solar system design for maximum efficiency.",
+    href: "/services/renewable-energy",
+  },
+  {
+    key: "support",
+    icon: Headphones,
+    title: "Technical Support",
+    description: "Expert technical support and after-sales assistance.",
+    href: "/solar-assessment/talk-to-expert",
+  },
+  {
+    key: "other",
+    icon: MoreHorizontal,
+    title: "Other Services",
+    description: "Additional services tailored to your specific needs.",
+    href: "/contact",
+  },
+];
 
-export default function Services() {
-  const data = servicesData;
-
+export default function ServicesComponent() {
   return (
-    <motion.div
-      className="max-w-7xl mx-auto px-4 py-12"
-      initial={{ opacity: 0 }}
-      whileInView={{ opacity: 1 }}
-      transition={{ duration: 0.5 }}
-      viewport={{ once: true }}
-    >
-      <h1 className="text-4xl font-bold text-gray-800 mb-8 text-center">
-        {data.title}
-      </h1>
+    <div className="max-w-6xl mx-auto px-4 py-14">
+      <div className="grid md:grid-cols-2 gap-10 items-center mb-14">
+        <div>
+          <h1 className="text-3xl sm:text-4xl font-bold text-brand-dark mb-4">
+            Our Services
+          </h1>
+          <p className="text-gray-600">
+            Comprehensive solar and business solutions delivered by experts you can
+            trust.
+          </p>
+        </div>
+        <img
+          src="/team/download.jpeg"
+          alt="Eljards technician at work"
+          className="rounded-xl w-full h-64 object-cover"
+        />
+      </div>
 
-      <div className="grid sm:grid-cols-2 lg:grid-cols-2 gap-8">
-        {data.items.map((item) => (
+      <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 mb-12">
+        {services.map((s, i) => (
           <motion.div
-            key={item.key}
-            className="service-card p-6 bg-white shadow-lg rounded-lg hover:shadow-xl transition duration-300"
-            whileHover={{ scale: 1.05 }}
-            initial={{ opacity: 0, y: 20 }}
+            key={s.key}
+            initial={{ opacity: 0, y: 15 }}
             whileInView={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.1 }}
             viewport={{ once: true }}
+            transition={{ delay: i * 0.05 }}
+            className="bg-white border border-gray-200 rounded-xl p-6 hover:shadow-md hover:border-brand-primary transition-all"
           >
-            <div className="mb-4">
-              <Image
-                src={item.image}
-                alt={item.title}
-                width={600}
-                height={300}
-                className="w-full h-48 object-cover rounded-t-lg"
-              />
-            </div>
-            <h2 className="text-2xl font-semibold text-gray-800 mb-4">
-              {item.title}
-            </h2>
-            <p className="text-gray-700 mb-4">{item.description}</p>
-            <Link
-              href={item.buttonLink}
-              className="block px-4 py-2 text-sm font-medium text-white bg-blue-600 border border-blue-600 rounded-md hover:bg-blue-700 hover:text-white transition-colors text-center"
-            >
-              {item.buttonText}
+            <s.icon className="w-8 h-8 text-brand-primary mb-4" />
+            <h2 className="text-lg font-bold text-brand-dark mb-2">{s.title}</h2>
+            <p className="text-sm text-gray-600 mb-4">{s.description}</p>
+            <Link href={s.href} className="text-sm font-semibold text-brand-primary hover:underline">
+              Learn More →
             </Link>
           </motion.div>
         ))}
       </div>
-    </motion.div>
+
+      <div className="bg-gray-50 rounded-xl p-8 flex flex-col sm:flex-row items-center justify-between gap-6">
+        <div>
+          <h3 className="text-lg font-bold text-brand-dark mb-1">
+            Need a service not listed?
+          </h3>
+          <p className="text-sm text-gray-600">
+            Talk to our team, we&apos;re here to help.
+          </p>
+        </div>
+        <Link href="/contact">
+          <Button className="bg-brand-primary hover:bg-brand-primary-dark text-white rounded-lg px-6 py-3 text-sm font-semibold whitespace-nowrap">
+            Talk to Our Team →
+          </Button>
+        </Link>
+      </div>
+    </div>
   );
 }

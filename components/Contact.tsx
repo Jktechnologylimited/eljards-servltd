@@ -1,10 +1,10 @@
 "use client";
 
 import { useState } from "react";
+import { Phone, Mail, MapPin, Clock } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Button } from "@/components/ui/button";
-import { motion } from "framer-motion";
 
 export default function ContactForm() {
   const [formData, setFormData] = useState({
@@ -18,21 +18,20 @@ export default function ContactForm() {
   const [success, setSuccess] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
 
-  const handleChange = (
+  function handleChange(
     e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>
-  ) => {
+  ) {
     setFormData({ ...formData, [e.target.name]: e.target.value });
     setError("");
     setSuccess("");
-  };
+  }
 
-  const handleSubmit = async (e: React.FormEvent) => {
+  async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
     setIsSubmitting(true);
     setError("");
     setSuccess("");
 
-    // Validate Nigerian phone number
     const cleanedPhone = formData.phone.replace(/\D/g, "");
     const isValidNigerianNumber = /^0\d{10}$/.test(cleanedPhone);
     if (!isValidNigerianNumber) {
@@ -41,7 +40,6 @@ export default function ContactForm() {
       return;
     }
 
-    // Validate email
     const isValidEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email);
     if (!isValidEmail) {
       setError("Please enter a valid email address.");
@@ -53,7 +51,10 @@ export default function ContactForm() {
       const response = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(formData),
+        body: JSON.stringify({
+          ...formData,
+          service: formData.service || "General Enquiry",
+        }),
       });
 
       if (response.ok) {
@@ -62,117 +63,117 @@ export default function ContactForm() {
       } else {
         setError("Something went wrong. Please try again later.");
       }
-    } catch (err) {
+    } catch {
       setError("Failed to send message. Please try again later.");
     } finally {
       setIsSubmitting(false);
     }
-  };
+  }
 
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 20 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.4, ease: "easeOut" }}
-      viewport={{ once: true }}
-      className="max-w-md mx-auto p-6 sm:p-8 bg-white rounded-lg shadow-md border border-gray-200"
-    >
-      <motion.h2
-        className="text-2xl sm:text-3xl font-bold text-blue-900 mb-6 text-center"
-        initial={{ opacity: 0, y: -10 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        transition={{ delay: 0.1 }}
-      >
-        Get in Touch with Eljards
-      </motion.h2>
+    <div className="max-w-6xl mx-auto px-4 py-14">
+      <div className="text-center mb-10">
+        <h1 className="text-3xl sm:text-4xl font-bold text-brand-dark mb-3">Get In Touch</h1>
+        <p className="text-gray-600 max-w-xl mx-auto">
+          We&apos;re here to answer your questions and provide the best solutions for
+          you.
+        </p>
+      </div>
 
-      <form onSubmit={handleSubmit} className="space-y-5">
-        <div>
-          <Input
-            type="text"
-            name="name"
-            placeholder="Your Name"
-            value={formData.name}
-            onChange={handleChange}
-            required
-            className="w-full border-gray-300 rounded-lg focus:ring-blue-600 focus:border-blue-600"
-            aria-label="Your Name"
-          />
+      <div className="grid md:grid-cols-5 gap-10 mb-12">
+        <div className="md:col-span-2 space-y-5">
+          <div className="flex items-start gap-3">
+            <Phone className="w-5 h-5 text-brand-primary flex-shrink-0 mt-0.5" />
+            <div>
+              <p className="text-xs text-gray-400">Phone</p>
+              <p className="text-sm font-medium text-brand-dark">+234 800 000 0000</p>
+            </div>
+          </div>
+          <div className="flex items-start gap-3">
+            <Mail className="w-5 h-5 text-brand-primary flex-shrink-0 mt-0.5" />
+            <div>
+              <p className="text-xs text-gray-400">Email</p>
+              <p className="text-sm font-medium text-brand-dark">hello@eljards.com</p>
+            </div>
+          </div>
+          <div className="flex items-start gap-3">
+            <MapPin className="w-5 h-5 text-brand-primary flex-shrink-0 mt-0.5" />
+            <div>
+              <p className="text-xs text-gray-400">Address</p>
+              <p className="text-sm font-medium text-brand-dark">
+                123 Business Avenue, Lagos, Nigeria
+              </p>
+            </div>
+          </div>
+          <div className="flex items-start gap-3">
+            <Clock className="w-5 h-5 text-brand-primary flex-shrink-0 mt-0.5" />
+            <div>
+              <p className="text-xs text-gray-400">Hours</p>
+              <p className="text-sm font-medium text-brand-dark">
+                Mon – Fri: 8:00 AM – 5:00 PM
+                <br />
+                Sat: 9:00 AM – 2:00 PM
+              </p>
+            </div>
+          </div>
         </div>
 
-        <div>
-          <Input
-            type="email"
-            name="email"
-            placeholder="Your Email"
-            value={formData.email}
-            onChange={handleChange}
-            required
-            className="w-full border-gray-300 rounded-lg focus:ring-blue-600 focus:border-blue-600"
-            aria-label="Your Email"
-          />
-        </div>
+        <form onSubmit={handleSubmit} className="md:col-span-3 bg-white border border-gray-200 rounded-xl p-6 space-y-4">
+          {error && <p className="bg-red-50 text-red-700 text-sm rounded-md px-3 py-2">{error}</p>}
+          {success && <p className="bg-brand-primary-light text-brand-primary-dark text-sm rounded-md px-3 py-2">{success}</p>}
 
-        <div>
-          <Input
-            type="tel"
-            name="phone"
-            placeholder="Phone Number (e.g., 08012345678)"
-            value={formData.phone}
-            onChange={handleChange}
-            required
-            className="w-full border-gray-300 rounded-lg focus:ring-blue-600 focus:border-blue-600"
-            aria-label="Your Phone Number"
-          />
-        </div>
-
-        <div>
-          <select
-            name="service"
-            value={formData.service}
-            onChange={handleChange}
-            required
-            className="w-full border-gray-300 rounded-lg p-2 text-gray-700 focus:ring-blue-600 focus:border-blue-600"
-            aria-label="Select Service"
-          >
-            <option value="" disabled>
-              Select Service
-            </option>
-            <option value="Solar Solutions">Solar Solutions</option>
-            <option value="Business Consulting">Business Consulting</option>
-          </select>
-        </div>
-
-        <div>
-          <Textarea
-            name="message"
-            placeholder="Your Message"
-            value={formData.message}
-            onChange={handleChange}
-            required
-            className="w-full border-gray-300 rounded-lg focus:ring-blue-600 focus:border-blue-600"
-            aria-label="Your Message"
-          />
-        </div>
-
-        {error && <p className="text-sm text-red-600">{error}</p>}
-        {success && <p className="text-sm text-green-600">{success}</p>}
-
-        <motion.div
-          initial={{ opacity: 0, scale: 0.95 }}
-          whileInView={{ opacity: 1, scale: 1 }}
-          transition={{ delay: 0.2 }}
-        >
+          <div className="grid sm:grid-cols-2 gap-4">
+            <div>
+              <label className="block text-sm font-medium text-gray-700 mb-1">Full Name</label>
+              <Input name="name" value={formData.name} onChange={handleChange} required />
+            </div>
+            <div>
+              <label className="block text-sm font-medium text-gray-700 mb-1">Email Address</label>
+              <Input type="email" name="email" value={formData.email} onChange={handleChange} required />
+            </div>
+          </div>
+          <div className="grid sm:grid-cols-2 gap-4">
+            <div>
+              <label className="block text-sm font-medium text-gray-700 mb-1">Phone Number</label>
+              <Input name="phone" value={formData.phone} onChange={handleChange} placeholder="08012345678" required />
+            </div>
+            <div>
+              <label className="block text-sm font-medium text-gray-700 mb-1">Subject</label>
+              <Input name="service" value={formData.service} onChange={handleChange} placeholder="What's this about?" />
+            </div>
+          </div>
+          <div>
+            <label className="block text-sm font-medium text-gray-700 mb-1">Message</label>
+            <Textarea
+              name="message"
+              value={formData.message}
+              onChange={handleChange}
+              rows={5}
+              required
+              placeholder="How can we help you?"
+            />
+          </div>
           <Button
             type="submit"
-            className="w-full bg-blue-600 text-white rounded-lg px-6 py-3 text-sm font-medium hover:bg-blue-700 transition-colors"
             disabled={isSubmitting}
-            aria-label="Submit Contact Form"
+            className="w-full bg-brand-primary hover:bg-brand-primary-dark text-white rounded-lg py-3 text-sm font-semibold disabled:opacity-60"
           >
             {isSubmitting ? "Sending..." : "Send Message"}
           </Button>
-        </motion.div>
-      </form>
-    </motion.div>
+        </form>
+      </div>
+
+      <div className="rounded-xl overflow-hidden border border-gray-200 h-72">
+        <iframe
+          title="Eljards office location"
+          src="https://www.google.com/maps?q=Lagos,Nigeria&output=embed"
+          width="100%"
+          height="100%"
+          style={{ border: 0 }}
+          loading="lazy"
+          referrerPolicy="no-referrer-when-downgrade"
+        />
+      </div>
+    </div>
   );
 }
