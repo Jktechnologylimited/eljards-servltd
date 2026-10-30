@@ -20,7 +20,7 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-plus-jakarta-sans);
+  --font-sans: var(--font-plus-jakarta-sans, Arial, Helvetica, sans-serif);
   --font-mono: var(--font-geist-mono);
 
   /* Brand tokens, usable directly as bg-brand-primary, text-brand-dark, etc. */
@@ -151,4 +151,11 @@
   body {
     @apply bg-background text-foreground font-sans;
   }
+}
+
+html { scroll-behavior: smooth; }
+:focus-visible { outline: 2px solid var(--brand-primary); outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
 }

@@ -3,7 +3,7 @@ import { Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 import Footer from "@/components/Footer";
 import Navbar from "@/components/Navbar";
-import ZohoChat from '@/components/ZohoChat'
+import BusinessChat from '@/components/BusinessChat'
 // import WhatsAppFloatingChat from "@/components/WhatsappCustomerCare";
 import Announcement from "@/components/Annoucement";
 import { CartProvider } from "@/components/commerce/CartContext";
@@ -46,7 +46,7 @@ export default function RootLayout({
   return (
     <html lang="en-NG" className={plusJakartaSans.variable}>
       <body className="text-gray-800">
-<ZohoChat />
+<BusinessChat />
 <Announcement/>
         {/* <WhatsAppFloatingChat /> */}
         <CartProvider>
